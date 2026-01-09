@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Filter Accordion</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #ffffff;
+}
+
+
+
+/* HEADER */
+
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 50px;
+  border-bottom:1px solid #eee;
+}
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+.logo-area img{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+}
+.brand{
+  font-family: 'Allura', cursive;
+  font-size: 30px;
+  margin-top: 6px;
+  color: #666262;
+  letter-spacing: 1px;
+}
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:30px;
+}
+nav ul li a{
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+nav ul li a.active{
+  color:#f2c200;
+}
+.search-box{
+  position:relative;
+}
+.search-box input{
+  padding:10px 40px 10px 15px;
+  border-radius:10px;
+  border:1px solid #f2c200;
+  outline:none;
+}
+.search-box i{
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:black;
+}
+.right-icons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.right-icons img{
+  width:65px;
+  height:65px;
+  border-radius:50%;
+}
+.right-icons i{
+  font-size:22px;
+  cursor:pointer;
+}
+
+
+.header-icons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.header-icons i{
+  font-size:25px;
+  cursor:pointer;
+}
+
+.profile{
+  width:42px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.menu{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  padding:10px 0 20px;
+  font-size:20px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#222;
+}
+
+.menu a.active{
+  color:#4caf50;
+}
+
+
+
+
+/* Hidden Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 250px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: none; /* Hidden by default */
+    z-index: 1000;
+}
+
+.dropdown-menu.show {
+    display: block; /* Shown when JS toggles it */
+}
+
+.dropdown-menu h3 {
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 18px;
+}
+
+.dropdown-menu ul {
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+}
+
+.dropdown-menu li a:hover {
+    background: #f1f1f1;
+}
+
+.profile-img{
+  width: 50px;
+}
+
+.user-icons{
+  display: flex;
+  align-items: center;
+  gap: 22px; 
+}
+
+.profile-img{
+  width: 75px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+
+}
+
+.icon{
+  font-size: 22px;
+  color: #000;
+  cursor: pointer;
+}
+.icon:hover{
+  color: #FF3B30;
+}
+
+
+.header-icons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.header-icons i{
+  font-size:25px;
+  cursor:pointer;
+}
+
+.profile{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.menu{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  padding:10px 0 20px;
+  font-size:20px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#222;
+}
+
+.menu a.active{
+  color:#4caf50;
+}
+
+/* HEADER */
+
+/* FOOTER */
+
+.footer{
+  background:#f2c200;
+  padding:50px 60px 20px;
+  font-family:'Poppins',sans-serif;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.2fr repeat(4,1fr);
+  gap:40px;
+}
+
+.footer-logo img{
+  width:110px;
+  border-radius:50%;
+}
+
+.footer-brand{
+
+   font-family: 'Allura', cursive;
+  font-size: 30px;
+  margin-top: 6px;
+  color: #666262;
+  letter-spacing: 1px;
+}
+
+.footer h4{
+  font-weight:600;
+  margin-bottom:15px;
+}
+
+.footer p{
+  margin:8px 0;
+}
+
+.footer-contact .social i{
+  background:#fff;
+  border-radius:50%;
+  padding:8px;
+  margin-right:10px;
+  cursor:pointer;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  font-size:14px;
+}
+
+/* FOOTER */
+
+/* ===== BANNER ===== */
+.banner{
+  display:flex;
+}
+
+.banner-item{
+  flex:1;
+}
+
+.banner-item img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  display:block;
+}
+
+/* ===== TITLE ===== */
+.title{
+  text-align:center;
+  font-size:26px;
+  padding:25px 0;
+}
+
+/* ===== FILTER ===== */
+.filter-title{
+  font-size:20px;
+  margin:0 0 15px 20px;
+}
+
+.filter-container{
+  display:flex;
+  gap:25px;
+  background:#F1C40F;
+  padding:20px;
+  border-radius:12px;
+  margin:0 20px 40px;
+}
+
+.filter-box{
+  background:#F1C40F;
+  width:180px;
+  border-radius:12px;
+  padding:15px;
+}
+
+/* Header */
+.filter-header{
+  display:flex;
+  justify-content:space-between;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* Arrow */
+.arrow{
+  transition:transform 0.3s ease;
+}
+
+/* Options hidden */
+.filter-options{
+  display:none;
+  margin-top:10px;
+}
+
+/* Show */
+.filter-box.active .filter-options{
+  display:block;
+}
+
+.filter-box.active .arrow{
+  transform:rotate(180deg);
+}
+
+label{
+  display:block;
+  margin:6px 0;
+  font-size:14px;
+}
+
+.submit-btn{
+  margin-top:10px;
+  padding:5px 12px;
+  border:none;
+  border-radius:12px;
+  background:#F1C40F;
+  cursor:pointer;
+}
+
+/* Explore */
+.explore-wrap{
+  display:flex;
+  align-items:center;
+  margin-left:auto;
+}
+
+.explore-btn{
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  /* background:#F1C40F; */
+  font-weight:600;
+  cursor:pointer;
+}
+
+
+
+.featured{
+  padding:60px 80px;
+  text-align:center;
+}
+
+.featured h2{
+  font-size:28px;
+  margin-bottom:40px;
+}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+}
+
+.product-card{
+  border:1px solid #ddd;
+  border-radius:20px;
+  padding:20px;
+  position:relative;
+}
+
+.product-card img{
+  width:70%;
+  border-radius:16px;
+}
+
+.wish{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:#fff;
+  padding:6px;
+  border-radius:50%;
+}
+
+.price{
+  color:#f2a100;
+  font-weight:600;
+}
+
+.btns{
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+}
+
+.shop{
+  background:#f2c200;
+  border:none;
+  padding:6px 15px;
+  border-radius:20px;
+}
+
+.custom{
+  border:1px solid #ccc;
+  background:#fff;
+  padding:6px 15px;
+  border-radius:20px;
+}
+
+
+/* Responsive */
+@media(max-width:900px){
+  .banner{flex-direction:column;}
+  .filter-container{flex-direction:column;}
+  .explore-wrap{justify-content:center;}
+}
+</style>
+</head>
+
+<body>
+
+   
+    <!-- HEADER -->
+
+<header>
+ 
+
+   <div class="logo-area">
+    <div class="logo-box">
+    <img src="logo.png">
+    <div class="brand">VibeyGiftoy</div>
+  </div>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="GiftWhy.html">Home</a></li>
+      <li><a href="categ1.html">Categories</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="blog.html">Blogs</a></li>
+      <li><a href="contact.html">Contact us</a></li>
+      <li><a href="aboutus.html">About us</a></li>
+    </ul>
+  </nav>
+
+  
+
+   <div class="user-icons" onclick="toggleMenu()">
+  <img src="logoR.png" alt="Profile" class="profile-img">
+   <div class="dropdown-menu" id="profileMenu">
+                <h3>My Accounts</h3>
+                <hr>
+                <ul>
+                    <li><a href="personal.html">Personal Information</a></li>
+                    <li><a href="gpayorderid.html">My Order</a></li>
+                    <li><a href="trackorder.html">Tracking Order</a></li>
+                    <li><a href="pwdmanager.html">Password Manager</a></li>
+                    <li><a href="logout.html">Logout</a></li>
+                </ul>
+            </div>
+<br>     <a href="wishlist.html">
+  <img src="heart1.png" width="35"></a>
+  <br>     <a href="shopnow.html">
+  <img src="cart.png" width="30"></a> 
+  <br>     <a href="notify.html">
+  <img src="bell.png" width="30"></a>   
+   </div>
+  </div>
+
+
+
+  <div class="search-box">
+      <input type="text" placeholder="Search">
+      <i class="fas fa-search"></i>
+    </div>
+</header>
+
+<!-- HEADER -->
+
+<!-- BANNER -->
+<section class="banner">
+  <div class="banner-item"><img src="c1.png"></div>
+  <div class="banner-item"><img src="c2.png"></div>
+  <div class="banner-item"><img src="w22.png"></div>
+</section>
+
+<h2 class="title">categories</h2>
+<div class="filter-title">Filter section</div>
+
+<section class="filter-container">
+
+  <!-- Occasion -->
+  <div class="filter-box">
+    <div class="filter-header" onclick="toggleFilter(this)">
+      <span>Occasion</span>
+      <span class="arrow"><img src="arr.jpeg" width="40px"></span>
+    </div>
+    <div class="filter-options">
+      <label><input type="radio" name="occ"> Birthday</label>
+      <label><input type="radio" name="occ"> Anniversary</label>
+      <label><input type="radio" name="occ"> Wedding</label>
+      <label><input type="radio" name="occ"> Engagement</label>
+      <button class="submit-btn"><a href="categ1.html" style="text-decoration: none;">Submit</a></button>
+    </div>
+  </div>
+
+  <!-- Gift Type -->
+  <div class="filter-box">
+    <div class="filter-header" onclick="toggleFilter(this)">
+      <span>Gift type</span>
+      <span class="arrow"><img src="arr.jpeg" width="40px"></span>
+    </div>
+    <div class="filter-options">
+      <label><input type="radio" name="gift"> Personalized</label>
+      <label><input type="radio" name="gift"> Home Decor</label>
+      <label><input type="radio" name="gift"> Tech Gadgets</label>
+      <label><input type="radio" name="gift"> Toys & Games</label>
+      <button class="submit-btn"><a href="categ1.html" style="text-decoration: none;">Submit</a></button>
+    </div>
+  </div>
+
+  <!-- Price -->
+  <div class="filter-box">
+    <div class="filter-header" onclick="toggleFilter(this)">
+      <span>Price</span>
+      <span class="arrow"><img src="arr.jpeg" width="40px"></span>
+    </div>
+    <div class="filter-options">
+      <label><input type="radio" name="price"> Under $10</label>
+      <label><input type="radio" name="price"> $10 – $25</label>
+      <label><input type="radio" name="price"> $25 – $50</label>
+      <label><input type="radio" name="price"> Over $200</label>
+      <button class="submit-btn"><a href="categ1.html" style="text-decoration: none;">Submit</a></button>
+    </div>
+  </div>
+
+  <!-- Delivery -->
+  <div class="filter-box">
+    <div class="filter-header" onclick="toggleFilter(this)">
+      <span>Delivery</span>
+      <span class="arrow"><img src="arr.jpeg" width="40px"></span>
+    </div>
+    <div class="filter-options">
+      <label><input type="radio" name="delivery"> Same-Day</label>
+      <label><input type="radio" name="delivery"> Next-Day</label>
+      <label><input type="radio" name="delivery"> Scheduled</label>
+      <label><input type="radio" name="delivery"> Express</label>
+      <button class="submit-btn"><a href="categ1.html" style="text-decoration: none;">Submit</a></button>
+    </div>
+  </div>
+
+  <div class="explore-wrap">
+    <button class="explore-btn"><a href="cate-explore.html" style="text-decoration: none;">Explore now</a></button>
+  </div>
+
+</section>
+
+
+
+<!-- FEATURED -->
+
+
+<section class="featured">
+  <h2>Featured collections</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c11.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+        <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c12.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+         <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c13.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+        <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c14.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+         <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c21.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+         <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c22.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+         <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c23.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+        <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c24.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+         <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c31.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+         <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c32.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+        <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c33.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+        <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="wish"><i class="far fa-heart"></i></span>
+      <img src="c34.png">
+      <h4>The Picture Frame set</h4>
+      <p class="price">Rs: 1000 Per Package</p>
+      <div class="btns">
+         <button class="shop"><a href="shopnow.html" style="text-decoration: none;">Shop now</a></button>
+        <button class="custom"><a href="customize.html" style="text-decoration: none;">Customize</a></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function toggleFilter(header){
+  const box = header.parentElement;
+  box.classList.toggle("active");
+}
+</script>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-logo">
+      <img src="logo.png">
+      <div class="footer-brand">VibeyGiftory</div>
+    </div>
+
+    <div>
+      <h4>Customer service</h4>
+      <p>My Account</p>
+      <p>Checkup</p>
+      <p>FAQ</p>
+      <p>Return</p>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <p>About us</p>
+      <p>Blogs</p>
+      <p>Contact us</p>
+      <p>Career</p>
+    </div>
+
+    <div>
+      <h4>Our information</h4>
+      <p>Privacy</p>
+      <p>Terms & Condition</p>
+      <p>Customer Feedback</p>
+    </div>
+
+    <div class="footer-contact">
+      <p><strong>Mobile:</strong> 123-456-789</p>
+      <p><strong>Email:</strong> vibeygif@gmail.com</p>
+      <p><strong>Address:</strong> 12, north city - 001</p>
+      <div class="social">
+        <i class="fab fa-whatsapp"></i>
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Giftey.co. All rights reserved.<br>
+   <strong>Terms & Conditions | Privacy Policy</strong>
+  </div>
+</footer>
+
+<!-- FOOTER -->
+
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('profileMenu');
+    menu.classList.toggle('show');
+}
+
+// Optional: Close menu if user clicks outside of the profile picture
+window.onclick = function(event) {
+    if (!event.target.matches('.profile-img')) {
+        const dropdowns = document.getElementsByClassName("dropdown-menu");
+        for (let i = 0; i < dropdowns.length; i++) {
+            let openDropdown = dropdowns[i];
+            if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+            }
+        }
+    }
+}
+
+
+</script>
+
+
+
+</body>
+</html>
